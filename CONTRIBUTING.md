@@ -70,7 +70,7 @@ You need Node.js 24, pnpm 10 (`corepack enable` picks the version in `package.js
 ## Workflow
 
 1. **An issue first.** Work starts from a GitHub issue that says what and why.
-2. **A branch from a fresh `main`.** Check out `main` and `git pull` before creating any branch. Names follow [Conventional Branch](https://conventionalbranch.org/): `feature/…`, `bugfix/…`, `hotfix/…`, `release/…`, `chore/…`, lowercase letters, numbers and hyphens.
+2. **A branch from a fresh `develop`.** Check out `develop` and `git pull` before creating any branch (`main` only ever holds releases). Names follow [Conventional Branch](https://conventionalbranch.org/): `feature/…`, `bugfix/…`, `hotfix/…`, `release/…`, `chore/…`, lowercase letters, numbers and hyphens.
 3. **The change, with its docs.** Code, messages in both languages, stories, and the docs it affects.
 4. **The checks**, which must all pass before merging (CI runs all but the build on every pull request; the Vercel preview builds it):
 
@@ -83,8 +83,8 @@ You need Node.js 24, pnpm 10 (`corepack enable` picks the version in `package.js
    Check UI changes in the browser and in Storybook, in Persian and English, light and dark, at phone and desktop widths. On phones that means down to 320px with amounts in the billions of rials and long names ([phone layout](docs/development/features/design-system.md)).
 
 5. **Commits** follow [Conventional Commits](https://www.conventionalcommits.org/): `feat: …`, `fix: …`, `docs: …`, `chore: …`. They decide the next version, so pick the type with care; a change that asks something of self-hosters gets a `BREAKING CHANGE:` footer that says what to do ([releases](docs/development/releases.md)).
-6. **A pull request** that fills in the template: what changed, why, and how it was checked. Every PR gets a Vercel preview with its own database branch.
-7. **Releases** are cut by release-please: merging its release PR publishes a version, and self-hosted copies get it with **Sync fork** ([releases](docs/development/releases.md)).
+6. **A pull request into `develop`** (GitHub's default is `main`: choose the base, or `gh pr create --base develop`) that fills in the template: what changed, why, and how it was checked. Every PR gets a Vercel preview with its own database branch. Merge it with **Squash and merge**, so the PR title is the Conventional Commit.
+7. **Releases** are cut by release-please on `develop`: after trying the merged changes on the `develop` preview, merge its release PR. That publishes a version and moves `main` to it, and self-hosted copies get it with **Sync fork** ([releases](docs/development/releases.md)). Nobody merges into `main` by hand.
 
 Screens are designed in [Claude Design](https://claude.ai/design) before they are built; the design comes from its handoff, so there are no hand-written design specs.
 

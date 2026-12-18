@@ -170,7 +170,7 @@ it("move a transfer from one account to the other without changing their total",
 
 ## CI
 
-`.github/workflows/ci.yml` has two jobs, on every pull request and every push to `main`, with `contents: read` only:
+`.github/workflows/ci.yml` has two jobs, on every pull request and every push to `develop` or `main`, with `contents: read` only:
 
 - **check** runs `pnpm lint`, `pnpm typecheck`, `pnpm format:check` and `pnpm test:coverage` (with the loose floor in [Coverage](#coverage)), with no secrets.
 - **database** runs `pnpm test:db` with the `TEST_DATABASE_URL` secret, one run at a time across the repository (every run wipes the same database) and never cancelled halfway. In `mrghasemi1992/money` the secret is required: if the Actions copy, or the Dependabot copy on Dependabot's pull requests, is missing, a step before the tests fails the job with an error that names it, instead of passing without running anything. Pull requests from forks, which can never read secrets, and self-hosted copies, whose CI runs without it, skip the tests and pass.

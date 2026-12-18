@@ -2,11 +2,13 @@
 # settings, see SECURITY.md). Few PRs at a time: each one gets a preview deployment with its own
 # Neon branch, and the free plan allows 10 branches (deleted when the PR closes,
 # .github/workflows/delete-preview-branch.yml). A new release waits a week before Dependabot
-# offers it, so a compromised version has time to be caught. Dependabot doesn't run in forks.
+# offers it, so a compromised version has time to be caught. Its pull requests target `develop`,
+# where every change is tested before a release moves `main`. Dependabot doesn't run in forks.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
+    target-branch: develop
     schedule:
       interval: weekly
     cooldown:
@@ -20,6 +22,7 @@ updates:
       include: scope
   - package-ecosystem: github-actions
     directory: /
+    target-branch: develop
     schedule:
       interval: monthly
     cooldown:

@@ -349,7 +349,7 @@ docs/                   README.md (index of all docs), user-guide.md and user-gu
                         local-development.md (the `dev` database branch for local work), testing.md (the tests and CI)
 CONTRIBUTING.md         Setup, scripts, workflow, the feature checklist, which doc to update for which change
 .github/pull_request_template.md   What a PR description covers, with the checks
-.github/workflows/      ci.yml (lint, type check, format check, tests, database tests), release.yml (release-please), delete-preview-branch.yml (a closed PR's Neon branch)
+.github/workflows/      ci.yml (lint, type check, format check, tests, database tests), release.yml (release-please on `develop`, then `main` moves to the release), delete-preview-branch.yml (a closed PR's Neon branch)
 .github/dependabot.yml  Dependency update PRs (npm weekly, grouped, a week's cooldown, at most 2 open; actions monthly)
 SECURITY.md             How to report a vulnerability (GitHub private vulnerability reporting), supported versions, scope
 scripts/                create-user.ts (`pnpm user:create`), screenshots.ts (`pnpm docs:screenshots`: the user guide's screenshots

@@ -47,12 +47,12 @@ The branch keeps whatever you do to it. To start again from production's current
 
 ## Preview branches
 
-Every preview deployment gets a Neon branch named `preview/<git branch>`, and the integration never deletes it. Neon's free plan allows 10 branches per project, and once they are used up new previews fail. The workflow `.github/workflows/delete-preview-branch.yml` deletes a pull request's branch when the PR is merged or closed. It needs two settings in GitHub, under **Settings → Secrets and variables → Actions**:
+Every preview deployment gets a Neon branch named `preview/<git branch>`, and the integration never deletes it. Neon's free plan allows 10 branches per project, and once they are used up new previews fail. The workflow `.github/workflows/delete-preview-branch.yml` deletes a pull request's branch when the PR is merged or closed. The `develop` branch is never the head of a PR, so its `preview/develop` branch stays: it is the database of the `develop` preview ([releases](releases.md)). It needs two settings in GitHub, under **Settings → Secrets and variables → Actions**:
 
 - the variable `NEON_PROJECT_ID`: the Neon project's id (Neon, **Settings → General**)
 - the secret `NEON_API_KEY`: a Neon API key (Neon, your account's **API keys**)
 
-Without them the workflow does nothing. To delete old branches by hand, open **Branches** in Neon; keep `main`, `dev` and `test` (the database tests' branch, see [testing](testing.md#database-tests)).
+Without them the workflow does nothing. To delete old branches by hand, open **Branches** in Neon; keep `main`, `dev`, `test` and `preview/develop` (the database tests' branch, see [testing](testing.md#database-tests)).
 
 ## Migrations
 
