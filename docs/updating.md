@@ -4,7 +4,7 @@ Every person or family runs their own copy of Money: a fork of [mrghasemi1992/mo
 
 ## Which version you run
 
-**Settings → About Money** shows the version (and, on Vercel, the commit). Admins also see a notice there when a newer release is out, with a link to its notes.
+**Settings → About Money** shows the version (and, on Vercel, the commit). Admins also see a notice there when a newer release is out, with a link to its notes. Your fork's `main` branch only ever moves to a release, so Sync fork never brings unreleased changes, and the version shown is always the code you run.
 
 ## Update
 
