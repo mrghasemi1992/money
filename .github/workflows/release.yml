@@ -9,7 +9,8 @@
 #    fast-forward only: if `main` ever holds a commit `develop` lacks, it fails instead of
 #    rewriting anything.
 #
-# See docs/development/releases.md.
+# The push uses the RELEASE_DEPLOY_KEY secret, a deploy key with write access that the
+# protect-main ruleset lets bypass its rules. See docs/development/releases.md.
 name: Release
 
 on:
@@ -35,6 +36,9 @@ jobs:
         if: steps.release.outputs.release_created == 'true'
         with:
           fetch-depth: 0
+          # A deploy key, not GITHUB_TOKEN: the protect-main ruleset lets only this key push to main
+          # (GitHub Actions can't be a bypass actor in a personal repository).
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
 
       # Moves main to the release commit. A plain `git push` of a commit to a branch is refused
       # unless it is a fast-forward, and nothing here forces it.
