@@ -80,9 +80,9 @@ Each entry: **Decision**, **Why**, **Trade-off**, **Where**. A new entry also re
 
 ## 11. Each family self-hosts a fork
 
-- **Decision:** there is no shared hosted service. Each copy is a fork on its owner's GitHub, deployed on their own Vercel project with a Neon database. Setup starts with the fork, not Vercel's Deploy button, which can't deploy a fork (#42). Updates are **Sync fork**; releases are cut by release-please.
-- **Why:** each family's financial data stays in their own accounts; free plans cover it; updating needs no terminal.
-- **Trade-off:** `main` must always be releasable and every migration must work with the previous version; there is no way to push a fix to copies, owners have to sync.
+- **Decision:** there is no shared hosted service. Each copy is a fork on its owner's GitHub, deployed on their own Vercel project with a Neon database. Setup starts with the fork, not Vercel's Deploy button, which can't deploy a fork (#42). Updates are **Sync fork** of `main`, which only ever moves to a release: work lands on `develop`, release-please cuts releases there, and the Release workflow fast-forwards `main` to each new tag (#169).
+- **Why:** each family's financial data stays in their own accounts; free plans cover it; updating needs no terminal. Forks follow `main`, so keeping `main` at tags means a copy's version is the code it runs and the update notice is true, and a bad merge reaches only the maintainer's `develop` preview, not every copy. `main` stays the default branch because a fork copies only that one: owners change nothing.
+- **Trade-off:** a change reaches copies only after someone merges the release PR, and every migration must still work with the previous version; there is no way to push a fix to copies, owners have to sync. Two branches to keep in step: `develop` is the only one anyone merges into, and the workflow refuses to move `main` unless it is a fast-forward. The alternatives were a release on every merge to `main` (every bug reaches everyone at once) and a separate `stable` branch for copies (every fork would have had to switch).
 - **Where:** [self-hosting](../self-hosting.md), [releases](releases.md).
 
 ## 12. Build first, then migrate; migrations stay backward compatible

@@ -1,13 +1,13 @@
-# Checks every pull request and every push to main: lint, type check, format and the unit and
-# component tests, which never reach a database (src/test/setup.ts) and need no secrets, and
-# the integration tests of the SQL against a throwaway Neon database. Vercel's preview build is
+# Checks every pull request and every push to develop and main: lint, type check, format and
+# the unit and component tests, which never reach a database (src/test/setup.ts) and need no
+# secrets, and the integration tests of the SQL against a throwaway Neon database. Vercel's preview build is
 # the build check. See docs/development/testing.md.
 name: CI
 
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [develop, main]
 
 permissions:
   contents: read

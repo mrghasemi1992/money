@@ -1,11 +1,20 @@
-# Opens a release PR from the Conventional Commits merged into main (the version in
-# package.json and CHANGELOG.md). Merging that PR tags the release and publishes it on GitHub,
-# where every copy's update check finds it. See docs/releases.md.
+# Releases are cut on `develop`, and `main` only ever moves to a release.
+#
+# 1. Every push to develop (a merged pull request) updates the release PR: the next version in
+#    package.json and CHANGELOG.md, from the Conventional Commits since the last release.
+# 2. Merging that PR tags the release and publishes it on GitHub, where every copy's update
+#    check finds it.
+# 3. The last step fast-forwards `main` to the new tag. Forks follow `main`, so a copy always
+#    runs exactly a released version, and its version number is the code it runs. The push is
+#    fast-forward only: if `main` ever holds a commit `develop` lacks, it fails instead of
+#    rewriting anything.
+#
+# See docs/development/releases.md.
 name: Release
 
 on:
   push:
-    branches: [main]
+    branches: [develop]
 
 permissions:
   contents: write
@@ -18,3 +27,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: googleapis/release-please-action@v5
+        id: release
+        with:
+          target-branch: develop
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.release.outputs.release_created == 'true'
+        with:
+          fetch-depth: 0
+
+      # Moves main to the release commit. A plain `git push` of a commit to a branch is refused
+      # unless it is a fast-forward, and nothing here forces it.
+      - name: Move main to the release
+        if: steps.release.outputs.release_created == 'true'
+        env:
+          # Passed through the environment, never pasted into the script.
+          RELEASE_SHA: ${{ steps.release.outputs.sha }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag_name }}
+        run: |
+          git push origin "$RELEASE_SHA:refs/heads/main"
+          echo "main is now at $RELEASE_TAG ($RELEASE_SHA)."

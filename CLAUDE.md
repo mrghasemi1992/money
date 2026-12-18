@@ -50,13 +50,13 @@ If the code and a doc disagree, say so to the user instead of picking one silent
 
 ## Workflow
 
-- **Branches:** before creating any branch, check out `main` and `git pull`. Names follow Conventional Branch (`feature/…`, `bugfix/…`, `hotfix/…`, `release/…`, `chore/…`).
+- **Branches:** work lands on `develop`; `main` only ever moves to a release (the Release workflow fast-forwards it), so never merge or push into `main`. Before creating any branch, check out `develop` and `git pull`; PRs target `develop` (`gh pr create --base develop`) and are squash-merged. Names follow Conventional Branch (`feature/…`, `bugfix/…`, `hotfix/…`, `release/…`, `chore/…`).
 - **Approval before committing:** never commit without asking first. Show the changed files and the proposed commit message, then wait for an explicit OK. An earlier approval doesn't cover later commits. The same goes for pushing, opening PRs and anything else that publishes.
 - **Commits:** Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:` …). A change self-hosters must act on gets a `BREAKING CHANGE:` footer that says what to do.
 - **Checks before a PR:** `pnpm lint`, `pnpm typecheck`, `pnpm format:check`, `pnpm test`, `pnpm build` (CI runs all but the build). Check UI changes in the browser (both languages, both themes, phone and desktop) and in Storybook.
 - **Keep the docs up to date.** Every change updates the docs it affects, in the same PR: the feature doc, `docs/development/architecture.md` (data, routes, folders), `docs/development/decisions.md` (a key decision), `docs/development/conventions.md`, `CONTRIBUTING.md`, the self-hosting and release docs, the user guide in both languages (`docs/user-guide.md`, `docs/user-guide.fa.md`) with its screenshots (`pnpm docs:screenshots`, while Storybook runs), `README.md`, and this file when a rule for agents changes. The full table is in [CONTRIBUTING.md](CONTRIBUTING.md#keep-the-docs-up-to-date). When a decision changes, update the doc that records it. Docs are in English, quoting the interface in Persian where it helps.
 - **PRs** fill in `.github/pull_request_template.md`. Screens are designed in Claude Design first; there are no hand-written design specs.
-- **Releases:** merge release-please's release PR when the changes since the last release should reach self-hosted copies.
+- **Releases:** merge release-please's release PR (on `develop`) when the changes since the last release have been tried on the `develop` preview and should reach self-hosted copies; `main` follows by itself.
 
 ## Claude Code setup
 
